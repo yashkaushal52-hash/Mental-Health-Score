@@ -2,7 +2,7 @@
    Flow: build the form from FIELDS -> validate each step -> POST /predict -> render the score. */
 'use strict';
 
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE = 'https://mental-health-score-fxy9.onrender.com';
 
 // Result scale and categories. The model's score runs from 0 to 10 and a higher score means
 // better well-being. THRESHOLDS are PROVISIONAL lower bounds (inclusive) that are compared
