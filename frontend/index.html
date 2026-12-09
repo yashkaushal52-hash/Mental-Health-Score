@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Health Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#home"><i class="fa-solid fa-heart-pulse"></i>Mental Health Predictor</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="links">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="links" id="links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#assessment">Assessment</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div>
+          <h1>Understand Your Mental Well-being</h1>
+          <p>This app uses a machine learning model to estimate a mental health score from information you provide about your habits and daily routine.</p>
+          <a class="btn btn-primary" href="#assessment"><i class="fa-solid fa-play"></i>Start Assessment</a>
+        </div>
+        <svg viewBox="0 0 320 320" role="img" aria-label="Calm concentric circles with a heartbeat line">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7fd1d3"/><stop offset="1" stop-color="#0f8b8d"/>
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="160" r="150" fill="#e6f3f8"/>
+          <circle cx="160" cy="160" r="105" fill="#cfe9f1"/>
+          <circle cx="160" cy="160" r="62" fill="url(#g)"/>
+          <path class="pulse" pathLength="1" d="M98 160h38l14-30 24 62 16-32h32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Assessment form (fields are built from the FIELDS config in script.js) -->
+    <section class="section" id="assessment">
+      <div class="wrap">
+        <h2>Mental health assessment</h2>
+        <p class="lead">Answer 12 short questions in three steps. All fields are required.</p>
+
+        <div class="card form-card">
+          <ol class="progress" aria-label="Form progress">
+            <li><b>1</b><span>Profile</span></li>
+            <li><b>2</b><span>Social media</span></li>
+            <li><b>3</b><span>Daily routine</span></li>
+          </ol>
+
+          <div class="alert" id="alert" role="alert" hidden>
+            <i class="fa-solid fa-circle-exclamation"></i><span></span>
+          </div>
+
+          <form id="form" novalidate>
+            <div class="step"><h3>About you</h3><p>Basic details the model uses.</p><div class="grid"></div></div>
+            <div class="step"><h3>Social media use</h3><p>How you use your phone and social platforms.</p><div class="grid"></div></div>
+            <div class="step"><h3>Daily routine</h3><p>Study, activity, sleep and stress.</p><div class="grid"></div></div>
+
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" id="reset-btn"><i class="fa-solid fa-rotate-left"></i>Reset form</button>
+              <div class="right">
+                <button type="button" class="btn btn-ghost" id="back">Back</button>
+                <button type="button" class="btn btn-primary" id="next">Next</button>
+                <button type="submit" class="btn btn-primary" id="submit-btn">Predict score</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="busy" id="busy" role="status" hidden>
+            <div class="spin"></div><span>Generating your prediction…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="section result" id="result" aria-live="polite" hidden>
+      <div class="wrap">
+        <div class="card result-card reveal" id="result-card">
+          <h2>Your predicted score</h2>
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" id="ring" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="score"><strong><span id="score-value">0.0</span><span class="max" id="score-max">/10</span></strong></div>
+          </div>
+          <div class="badge"><i id="badge-icon" class="fa-solid" aria-hidden="true"></i><span id="badge-label"></span></div>
+          <p class="explain" id="explain"></p>
+          <ul class="legend" id="legend" aria-label="Category ranges"></ul>
+          <p class="note">These categories are illustrative interpretations of a machine learning prediction. They are not clinically validated mental health classifications or a diagnosis.</p>
+          <button class="btn btn-primary" id="again"><i class="fa-solid fa-rotate"></i>Start another assessment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2>About this tool</h2>
+        <p class="lead">Mental Health Predictor estimates a mental health score from your age, social media habits, sleep, study time, physical activity and stress level.</p>
+        <div class="cols">
+          <div class="mini"><i class="fa-solid fa-microchip"></i><h3>How it works</h3><p>A random forest regression model, trained on past data, turns your answers into one number. A FastAPI backend runs the model and returns the result.</p></div>
+          <div class="mini"><i class="fa-solid fa-scale-balanced"></i><h3>An estimate, not a diagnosis</h3><p>The score is a statistical estimate. It is not a clinical assessment and can't diagnose any condition.</p></div>
+          <div class="mini"><i class="fa-solid fa-user-doctor"></i><h3>Talk to a professional</h3><p>If you have concerns about your mental health, please speak with a qualified mental health professional.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <strong>Mental Health Predictor</strong>
+      <p>A machine learning project that estimates a mental health score from lifestyle information.</p>
+      <small>&copy; <span id="year"></span> Mental Health Predictor. Predictions are for informational purposes only and are not a substitute for professional mental healthcare.</small>
+    </div>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
